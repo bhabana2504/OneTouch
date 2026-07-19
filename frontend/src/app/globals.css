@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --ink-navy: #0B1E3D;
+  --steel: #E5E7EB;
+  --surface-black: #0A0F1D; /* Slightly darker midnight blue/black for sidebar */
+  --gold: #B88E14; /* Slightly darker gold for contrast in light mode */
+  --gold-soft: rgba(184, 142, 20, 0.12);
+  --ivory: #111827; /* Dark text for contrast in light mode */
+  --ivory-dim: #4B5563; /* Secondary text for contrast in light mode */
+  --signal-red: #B23A2E;
+  --signal-red-soft: rgba(178, 58, 46, 0.08);
+
+  --background: #B2BEB5; /* Ash grey background */
+  --foreground: var(--ivory);
+  
+  --panel-bg: #FFFFFF; /* White backgrounds for cards/panels */
+  --panel-border: rgba(17, 24, 39, 0.12); /* Semi-transparent dark grey border for high contrast */
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--steel);
+  border-radius: 4px;
+}
