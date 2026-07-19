@@ -1,4 +1,4 @@
-# OneTouch - AmEx Servicing Portal
+# OneTouch - End-to-end Servicing Portal
 
 OneTouch is a premium, modern American Express servicing portal and automation engine. It combines a cinematic 3D card unboxing entry experience with a state-of-the-art conversational AI agent orchestrated by LangGraph, deterministic business rules, and a tamper-evident cryptographic audit trail.
 
