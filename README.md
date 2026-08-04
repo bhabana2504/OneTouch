@@ -90,7 +90,7 @@ graph TD
 
 ## Tech Stack
 
-- **Frontend**: Next.js 16, React 19, Vanilla CSS
+- **Frontend**: TypeScript, Next.js 16, React 19, Vanilla CSS
 - **Backend**: FastAPI (Python)
 - **Orchestration**: LangGraph
 - **LLM**: Groq API (Llama 3.3 70B)
