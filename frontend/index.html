@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneTouch — American Express Servicing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       PHASE 1: 3D UNBOXING & REVEAL EXPERIENCE
+       ======================================================== -->
+  <section id="reveal-screen" class="scene-root">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <button id="btn-skip-intro" class="skip-intro-btn">Skip to Portal &rarr;</button>
+
+    <div class="stage-loop">
+      <!-- 3D Surface / Table -->
+      <div class="surface-loop"></div>
+
+      <!-- 3D Gift Box & Sliding Sleeve -->
+      <div class="box-wrap-loop">
+        <div class="box-shadow"></div>
+        <div class="box-outer">
+          <div class="box-sleeve-loop">
+            <div class="sleeve-tab"></div>
+            <div class="sleeve-emboss">AMERICAN EXPRESS</div>
+          </div>
+          <div class="box-tray">
+            <div class="tray-slot"></div>
+            <div class="card-in-slot-loop"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Floating & Rotating Card -->
+      <div class="card-scene-loop">
+        <div class="card-orbit-loop">
+          <div class="card card-3d">
+            <!-- Front Face -->
+            <div class="card-face card-front">
+              <div class="card-shine"></div>
+              <div class="card-noise"></div>
+              <div class="card-strip"></div>
+
+              <div class="card-top">
+                <div class="brand-mark">
+                  <span class="ring ring-a"></span>
+                  <span class="ring ring-b"></span>
+                </div>
+                <div class="brand-name">american express</div>
+              </div>
+
+              <div class="card-number">
+                <span>3759</span>
+                <span>876543</span>
+                <span>21001</span>
+              </div>
+
+              <div class="card-bottom">
+                <div class="card-holder" id="reveal-cardholder">JIMMY SULLIVAN</div>
+                <div class="card-icons">
+                  <div class="chip">
+                    <div class="chip-lines"></div>
+                  </div>
+                  <svg class="wifi-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back">
+              <div class="card-shine"></div>
+              <div class="card-noise"></div>
+              <div class="magstripe"></div>
+              <div class="back-row">
+                <div class="back-col">
+                  <div class="back-label">EXPIRATION</div>
+                  <div class="back-value">08 / 29</div>
+                </div>
+                <div class="back-col">
+                  <div class="back-label">CID</div>
+                  <div class="back-value">4821</div>
+                </div>
+              </div>
+              <div class="back-foot">
+                <div class="back-info">AMERICANEXPRESS.COM/ONETOUCH</div>
+                <div class="brand-name back-brand">american express</div>
+              </div>
+            </div>
+
+            <!-- 3D Thickness Edges -->
+            <div class="card-edge card-edge-top"></div>
+            <div class="card-edge card-edge-bottom"></div>
+            <div class="card-edge card-edge-left"></div>
+            <div class="card-edge card-edge-right"></div>
+          </div>
+          <div class="card-shadow-loop"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD Status Indicator -->
+    <div class="hud">
+      <span class="hud-dot"></span>
+      <span>American Express &bull; OneTouch Unboxing Experience</span>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       PHASE 2: ONETOUCH SERVICING PORTAL DASHBOARD
+       ======================================================== -->
+  <div id="dashboard-app" class="dashboard-root hidden">
+    
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="logo-title">
+          <span class="logo-symbol">&#9670;</span> OneTouch
+        </div>
+        <div class="logo-subtitle">American Express Servicing Engine</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="chat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Servicing Agent
+        </button>
+        <button class="nav-item" data-view="card">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          3D Card Center
+        </button>
+        <button class="nav-item" data-view="audit">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          Audit Trail
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-replay-unboxing" class="btn-replay">
+          &#8635; Replay 3D Unboxing
+        </button>
+        <button id="btn-reset-demo" class="btn-reset">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ==================== VIEW 1: SERVICING AGENT ==================== -->
+      <section id="view-chat" class="view-panel active">
+        <div class="chat-layout">
+          
+          <!-- Chat Panel -->
+          <div class="chat-container">
+            <div class="panel-header">
+              <div>
+                <h2>AI Servicing Agent</h2>
+                <p>LangGraph-orchestrated customer resolution with cryptographic audit logging</p>
+              </div>
+              
+              <!-- Customer Profile Selector -->
+              <div class="customer-picker">
+                <label for="customer-select">Active Member:</label>
+                <select id="customer-select">
+                  <option value="1" data-otp="4821">Customer A (Spend $600k &bull; OTP: 4821)</option>
+                  <option value="2" data-otp="1123">Customer B (New Account &bull; OTP: 1123)</option>
+                  <option value="3" data-otp="7765">Customer C (High Util 92% &bull; OTP: 7765)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Suggested Quick Prompts -->
+            <div class="quick-prompts">
+              <span>Quick tests:</span>
+              <button class="quick-btn" data-text="I lost my card yesterday while traveling">Lost Card</button>
+              <button class="quick-btn" data-text="Can you waive my annual membership fee?">Fee Waiver</button>
+              <button class="quick-btn" data-text="I would like to increase my credit limit to 200000">Limit Increase</button>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chat-messages" class="chat-messages">
+              <div class="message agent-msg">
+                <div class="msg-author">OneTouch Concierge</div>
+                <div class="msg-bubble">Welcome to American Express OneTouch Servicing. How may I assist you with your account today?</div>
+              </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-bar">
+              <input type="text" id="chat-input" placeholder="Type your servicing request or choose a quick prompt..." autocomplete="off">
+              <button id="chat-send-btn" class="btn-gold">
+                <span>Send</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Agent Trace Panel -->
+          <div class="trace-container">
+            <div class="panel-header">
+              <div>
+                <h2>Agent Execution Trace</h2>
+                <p id="trace-request-info">Waiting for request...</p>
+              </div>
+            </div>
+
+            <div id="trace-timeline" class="trace-timeline">
+              <div class="trace-empty-state">
+                <div class="pulse-icon">&#9881;</div>
+                <p>Send a message to see the LangGraph pipeline execute step-by-step in real time.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: 3D CARD CENTER ==================== -->
+      <section id="view-card" class="view-panel">
+        <div class="card-center-layout">
+          <div class="card-viewer-wrap">
+            <div class="panel-header">
+              <div>
+                <h2>Interactive 3D Card Studio</h2>
+                <p>Hover to tilt in 3D &bull; Click to flip front / back</p>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Tilt Card -->
+            <div class="interactive-stage">
+              <div class="interactive-card-wrapper" id="interactive-card-anchor">
+                <div class="card card-3d interactive-card" id="tilt-card">
+                  <!-- Front Face -->
+                  <div class="card-face card-front">
+                    <div class="card-shine" id="interactive-shine"></div>
+                    <div class="card-noise"></div>
+                    <div class="card-strip"></div>
+
+                    <div class="card-top">
+                      <div class="brand-mark">
+                        <span class="ring ring-a"></span>
+                        <span class="ring ring-b"></span>
+                      </div>
+                      <div class="brand-name">american express</div>
+                    </div>
+
+                    <div class="card-number">
+                      <span id="card-sec-1">3759</span>
+                      <span id="card-sec-2">876543</span>
+                      <span id="card-sec-3">21001</span>
+                    </div>
+
+                    <div class="card-bottom">
+                      <div class="card-holder" id="interactive-cardholder">CUSTOMER A</div>
+                      <div class="card-icons">
+                        <div class="chip">
+                          <div class="chip-lines"></div>
+                        </div>
+                        <svg class="wifi-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                          <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Back Face -->
+                  <div class="card-face card-back">
+                    <div class="card-shine"></div>
+                    <div class="card-noise"></div>
+                    <div class="magstripe"></div>
+                    <div class="back-row">
+                      <div class="back-col">
+                        <div class="back-label">EXPIRATION</div>
+                        <div class="back-value">08 / 29</div>
+                      </div>
+                      <div class="back-col">
+                        <div class="back-label">CID</div>
+                        <div class="back-value" id="card-cid">4821</div>
+                      </div>
+                    </div>
+                    <div class="back-foot">
+                      <div class="back-info">AMERICANEXPRESS.COM/ONETOUCH</div>
+                      <div class="brand-name back-brand">american express</div>
+                    </div>
+                  </div>
+
+                  <!-- Card Edges for 3D thickness -->
+                  <div class="card-edge card-edge-top"></div>
+                  <div class="card-edge card-edge-bottom"></div>
+                  <div class="card-edge card-edge-left"></div>
+                  <div class="card-edge card-edge-right"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-hint-badge">
+              <span>&#8644; Click anywhere on card to flip</span>
+            </div>
+          </div>
+
+          <!-- Card Details & Actions Sidebar -->
+          <div class="card-info-panel">
+            <h3>Live Card Telemetry</h3>
+            
+            <div class="info-metric-group">
+              <div class="metric-row">
+                <span class="m-label">Card Status</span>
+                <span class="m-value status-active" id="live-card-status">Active</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">Credit Limit</span>
+                <span class="m-value" id="live-credit-limit">$200,000</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">Annual Spend</span>
+                <span class="m-value" id="live-annual-spend">$600,000</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">Credit Utilization</span>
+                <span class="m-value" id="live-utilization">40.0%</span>
+              </div>
+              <div class="metric-row">
+                <span class="m-label">Member Tenure</span>
+                <span class="m-value" id="live-tenure">3.0 Years</span>
+              </div>
+            </div>
+
+            <div class="card-actions-box">
+              <h4>Direct Actions</h4>
+              <button class="action-btn" id="btn-quick-lock">Freeze / Unfreeze Card</button>
+              <button class="action-btn" id="btn-quick-replace">Order Express Replacement</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: AUDIT TRAIL ==================== -->
+      <section id="view-audit" class="view-panel">
+        <div class="audit-layout">
+          <div class="panel-header">
+            <div>
+              <h2>Cryptographic Audit Trail</h2>
+              <p>Tamper-evident SHA-256 hash chaining of every automated decision and rule execution</p>
+            </div>
+          </div>
+
+          <!-- Audit Search & Verification Bar -->
+          <div class="audit-controls">
+            <input type="number" id="audit-req-id" placeholder="Request ID (e.g. 1)" value="1">
+            <button id="btn-load-audit" class="btn-gold">Load Records</button>
+            <button id="btn-verify-audit" class="btn-outline-gold">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              Verify Cryptographic Chain
+            </button>
+          </div>
+
+          <!-- Chain Verification Alert Banner -->
+          <div id="audit-verify-banner" class="verify-banner hidden"></div>
+
+          <!-- Audit Timeline -->
+          <div id="audit-list" class="audit-list">
+            <div class="audit-empty">Enter a Request ID and click "Load Records" to inspect audit logs.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: ANALYTICS ==================== -->
+      <section id="view-analytics" class="view-panel">
+        <div class="analytics-layout">
+          <div class="panel-header">
+            <div>
+              <h2>Operations & Servicing Analytics</h2>
+              <p>Real-time throughput metrics, first-contact resolution rates, and escalation breakdown</p>
+            </div>
+          </div>
+
+          <!-- Stat KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title">First-Contact Resolution</div>
+              <div class="kpi-value" id="kpi-fcr">--%</div>
+              <div class="kpi-sub">Automated rule-based resolution</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">Escalation Rate</div>
+              <div class="kpi-value" id="kpi-esc">--%</div>
+              <div class="kpi-sub">Handed off to human specialists</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">Total Requests Handled</div>
+              <div class="kpi-value" id="kpi-total">0</div>
+              <div class="kpi-sub">Across all customer sessions</div>
+            </div>
+          </div>
+
+          <!-- Visual Analytics Charts -->
+          <div class="charts-grid">
+            
+            <!-- Donut Chart -->
+            <div class="chart-card">
+              <h3>Resolution Breakdown</h3>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" class="donut-svg">
+                  <circle cx="60" cy="60" r="50" class="donut-bg"></circle>
+                  <circle cx="60" cy="60" r="50" id="donut-progress" class="donut-meter"></circle>
+                </svg>
+                <div class="donut-center-text">
+                  <span id="donut-percent" class="donut-val">0%</span>
+                  <span class="donut-label">Resolved</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="dot gold"></span> Auto-Resolved</span>
+                <span class="legend-item"><span class="dot muted"></span> Escalated</span>
+              </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="chart-card">
+              <h3>Weekly Servicing Volume</h3>
+              <div class="bar-chart-container" id="bar-chart">
+                <div class="bar-col"><div class="bar-fill" style="height: 40%"></div><span class="bar-day">Mon</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height: 65%"></div><span class="bar-day">Tue</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height: 55%"></div><span class="bar-day">Wed</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height: 85%"></div><span class="bar-day">Thu</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height: 70%"></div><span class="bar-day">Fri</span></div>
+                <div class="bar-col"><div class="bar-fill" style="height: 45%"></div><span class="bar-day">Sat</span></div>
+                <div class="bar-col today"><div class="bar-fill" id="bar-today" style="height: 90%"></div><span class="bar-day">Today</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

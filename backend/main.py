@@ -1,5 +1,7 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from db import init_db, create_request, update_request
 from audit import get_audit_trail, verify_chain
@@ -62,3 +64,8 @@ def metrics():
     fcr = round(resolved / total * 100, 1) if total else 0
     esc_rate = round(escalated / total * 100, 1) if total else 0
     return {"first_contact_resolution_rate": fcr, "escalation_rate": esc_rate, "total_requests": total}
+
+# Mount static HTML/CSS/JS frontend
+frontend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
+if os.path.exists(frontend_path):
+    app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")

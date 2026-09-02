@@ -1,9 +1,13 @@
+import os
 import sqlite3
 from contextlib import contextmanager
 
-DB_PATH = "bankos.db"
+DB_PATH = os.environ.get("DB_PATH", "bankos.db")
 
 def init_db():
+    db_dir = os.path.dirname(DB_PATH)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute("""CREATE TABLE IF NOT EXISTS customers (
