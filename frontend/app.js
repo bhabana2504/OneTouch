@@ -4,10 +4,10 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Determine API base: same origin if served together, or localhost:8001
-  const API_BASE = window.location.port === "8001" || window.location.port === "8000" || window.location.port === "3000"
-    ? ""
-    : "http://127.0.0.1:8001";
+  // Determine API base: relative path on any web host (Render, localhost, etc.), or localhost:8001 if opened via file://
+  const API_BASE = window.location.protocol === "file:"
+    ? "http://127.0.0.1:8001"
+    : "";
 
   // Elements
   const revealScreen = document.getElementById("reveal-screen");
