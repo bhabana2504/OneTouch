@@ -227,6 +227,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }),
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP status ${response.status}`);
+      }
+
       const data = await response.json();
       removeMessage(thinkingId);
 
@@ -247,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
       loadAnalytics();
     } catch (err) {
       removeMessage(thinkingId);
-      appendMessage("agent", "OneTouch Concierge", "Unable to connect to the backend servicing engine.");
+      appendMessage("agent", "OneTouch Concierge", `Unable to connect to the backend servicing engine (${err.message}).`);
       console.error(err);
     } finally {
       isChatLoading = false;
