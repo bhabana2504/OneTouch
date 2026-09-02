@@ -90,16 +90,21 @@ graph TD
 
 ## Tech Stack
 
-- **Frontend**: TypeScript, Next.js 16, React 19, Vanilla CSS
-- **Backend**: FastAPI (Python)
+- **Frontend**: HTML5, CSS3 (3D Transforms & Keyframes), Vanilla JavaScript / TypeScript, Next.js 16, React 19
+- **Backend**: FastAPI (Python 3.11+)
 - **Orchestration**: LangGraph
-- **LLM**: Groq API (Llama 3.3 70B)
+- **LLM**: Groq API (Llama 3.3 70B) with rule-based fallback
 - **Database**: SQLite
 - **Audit Integrity**: SHA-256 hash chaining
 
 ---
 
 ## Getting Started
+
+
+### Click Launcher (Easiest)
+Double-click the **`start.bat`** file located in the root directory. It automatically launches the server and opens the application in your default browser at:
+> 🔗 **http://localhost:8001**
 
 ### 1. Backend Setup
 1. Navigate to the `backend` directory:
